@@ -1,0 +1,69 @@
+/* scf2: only what Discord's own styles don't cover */
+
+.vc-scf2-status {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.vc-scf2-dim {
+    color: var(--text-muted) !important;
+}
+
+.vc-scf2-error {
+    color: var(--text-feedback-critical, var(--status-danger)) !important;
+}
+
+.vc-scf2-test {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.vc-scf2-meter {
+    flex: 1;
+    height: 6px;
+    background: var(--background-modifier-accent);
+}
+
+.vc-scf2-meter i {
+    display: block;
+    height: 100%;
+    background: var(--text-normal, var(--text-default));
+}
+
+.vc-scf2-apps {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.vc-scf2-app {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.vc-scf2-app span {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* the block in Vesktop's share window */
+.vc-scf2-picker-host {
+    margin-bottom: 12px;
+}
+
+.vc-scf2-picker {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.vc-scf2-muted-list {
+    opacity: 0.4;
+    pointer-events: none;
+}
