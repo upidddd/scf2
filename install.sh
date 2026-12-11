@@ -12,12 +12,12 @@ need() {
 need git "install git with your package manager"
 need node "install Node.js 20 or newer (https://nodejs.org)"
 need npm "it comes with Node.js"
-if ! command -v pnpm >/dev/null 2>&1; then
-    echo "Installing pnpm…"
-    npm install -g pnpm >/dev/null 2>&1 || {
-        echo "Could not install pnpm. Run: npm install -g pnpm (or see https://pnpm.io/installation)" >&2
-        exit 1
-    }
+# pnpm: the installed one, or run through npx (no global install, no sudo needed)
+if command -v pnpm >/dev/null 2>&1; then
+    pnpm() { command pnpm "$@"; }
+else
+    echo "pnpm is not installed, running it through npx"
+    pnpm() { npx --yes pnpm "$@"; }
 fi
 command -v pactl >/dev/null 2>&1 || echo "Note: pactl is not installed (pulseaudio-utils). The plugin needs it on PulseAudio and for the device names."
 
