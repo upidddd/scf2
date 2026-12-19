@@ -12,6 +12,7 @@ need() {
 need git "install git with your package manager"
 need node "install Node.js 20 or newer (https://nodejs.org)"
 need npm "it comes with Node.js"
+[ "$(node -p 'process.versions.node.split(".")[0]')" -ge 20 ] || { echo "Node.js $(node -v) is too old, install 20 or newer (https://nodejs.org)" >&2; exit 1; }
 # pnpm: the installed one, or run through npx (no global install, no sudo needed)
 if command -v pnpm >/dev/null 2>&1; then
     pnpm() { command pnpm "$@"; }
