@@ -40,9 +40,9 @@ pnpm build
 cat <<EOF
 
 Done. Now point Vesktop at this build (once):
-  1. Vesktop: Settings → Vesktop Settings → Developer Options → Open Developer Settings
-  2. Vencord Location → Change → choose $VENCORD_DIR/dist
-  3. Restart Vesktop, then Settings → Vencord → Plugins → scf2 → turn it on.
+  1. Vesktop: Settings > Vesktop Settings > Developer Options > Open Developer Settings
+  2. Vencord Location > Change > choose $VENCORD_DIR/dist
+  3. Restart Vesktop, then Settings > Vencord > Plugins > scf2 > turn it on.
 
 To update later: git pull here, then run ./install.sh again and restart Vesktop.
 EOF
