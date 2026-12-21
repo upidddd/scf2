@@ -301,10 +301,15 @@ export async function startPulse(_: IpcMainInvokeEvent, newRule: PulseRule, outp
     ownPids = new Set(newRule.excludeSelf ? app.getAppMetrics().map(m => String(m.pid)) : []);
 
     const load = (args: string[]) => pactl(["load-module", ...args]);
-    await load(["module-null-sink", `sink_name=${SINK}`, "rate=48000", "channels=2", "sink_properties=device.description=scf2-capture"]);
-    await load(["module-remap-source", `master=${SINK}.monitor`, `source_name=${SOURCE}`, "source_properties=device.description=vencord-screen-share"]);
-    await load(["module-combine-sink", `sink_name=${MIX}`, `slaves=${target},${SINK}`, "rate=48000", "channels=2", "sink_properties=device.description=scf2-mix"]);
-    await routeStreams();
+    try {
+        await load(["module-null-sink", `sink_name=${SINK}`, "rate=48000", "channels=2", "sink_properties=device.description=scf2-capture"]);
+        await load(["module-remap-source", `master=${SINK}.monitor`, `source_name=${SOURCE}`, "source_properties=device.description=vencord-screen-share"]);
+        await load(["module-combine-sink", `sink_name=${MIX}`, `slaves=${target},${SINK}`, "rate=48000", "channels=2", "sink_properties=device.description=scf2-mix"]);
+        await routeStreams();
+    } catch (e) {
+        await stopPulse(); // a half-built route would stay until the next start
+        throw e;
+    }
     watch();
     return { target, moved: moved.size };
 }
