@@ -213,6 +213,17 @@ async function capture(): Promise<Capture> {
     if (!engine) throw new Error(settings.store.engine === "pipewire" ? "PipeWire (venmic) is not available here" : "No sound system found: is pactl installed?");
     if (engine === "pipewire") await linkVenmic();
     else await linkPulse();
+    // a failure after the link must undo it: no caller has a capture to release
+    try {
+        return await open(engine);
+    } catch (e) {
+        await Native.releaseCapture().catch(() => { });
+        await unlink(engine);
+        throw e;
+    }
+}
+
+async function open(engine: Engine): Promise<Capture> {
     const before = await Native.captureStreams().catch(() => [] as number[]);
     const raw = await navigator.mediaDevices.getUserMedia({
         audio: {
@@ -250,16 +261,17 @@ async function capture(): Promise<Capture> {
     return { engine, track: out.stream.getAudioTracks()[0], raw, ctx };
 }
 
-async function release(c: Capture | null, unlink = true) {
+async function release(c: Capture | null, unlinkRoute = true) {
     if (!c) return;
     c.track.stop();
     c.raw.getTracks().forEach(t => t.stop());
     c.ctx?.close().catch(() => { });
     await Native.releaseCapture().catch(() => { });
-    if (!unlink) return;
-    if (c.engine === "pulse") await Native.stopPulse().catch(() => { });
-    else await VesktopNative.virtmic.stop().catch(() => { });
+    if (unlinkRoute) await unlink(c.engine);
 }
+
+const unlink = (engine: Engine) =>
+    (engine === "pulse" ? Native.stopPulse() : VesktopNative.virtmic.stop()).catch(() => { });
 
 /* ---------- the stream ---------- */
 
