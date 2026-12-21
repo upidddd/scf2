@@ -85,6 +85,8 @@ computer's sound.
 
 when something is wrong
 
+    scf2 is not in the list     Vencord Location must be ~/Vencord/dist
+                                (step 2 above); restart Vesktop
     the meter does not move     is something playing on the output
                                 shown in the settings?
     viewers hear themselves     turn on "leave out Discord"
