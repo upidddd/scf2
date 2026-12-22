@@ -33,6 +33,7 @@ rm -rf "$VENCORD_DIR/src/userplugins/screenshareAudio" "$VENCORD_DIR/src/userplu
 cp -r "$HERE/scf2" "$VENCORD_DIR/src/userplugins/scf2"
 
 cd "$VENCORD_DIR"
+VENCORD_DIR="$PWD"          # the final message needs the full path, also for a relative VENCORD_DIR
 echo "Building Vencord…"
 pnpm install --frozen-lockfile
 pnpm build
