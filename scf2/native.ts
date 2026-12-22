@@ -247,7 +247,7 @@ let watcher: ChildProcess | null = null;
 
 // the same names as on the PipeWire side: "firefox" also finds the binary firefox-bin
 const matches = (s: AppStream, names: string[]) =>
-    names.some(n => n && (s.app.toLowerCase() === n || s.binary.toLowerCase().replace(/-bin$/, "") === n || s.app.toLowerCase().includes(n)));
+    names.some(n => n && (s.app.toLowerCase() === n || s.binary.toLowerCase() === n || s.binary.toLowerCase().replace(/-bin$/, "") === n || s.app.toLowerCase().includes(n)));
 
 function wanted(s: AppStream, pids: Set<string>) {
     if (!rule || s.sink === SINK || s.sink === MIX) return false;
