@@ -9,7 +9,7 @@ import { app, IpcMainInvokeEvent } from "electron";
 // The PulseAudio route (also works on PipeWire through pipewire-pulse):
 //   null sink "vesktop_share_sink"  <- what the stream hears
 //   combine sink "vesktop_share_mix" -> your output + vesktop_share_sink
-//   remap source "vencord-screen-share" <- monitor of vesktop_share_sink (Vesktop picks it up by this name)
+//   remap source "vencord_screen_share", shown as "vencord-screen-share" <- monitor of vesktop_share_sink (Vesktop picks it up by that name)
 // Apps that should be heard are moved to the combine sink, so you still hear them; Discord stays where it is.
 const SINK = "vesktop_share_sink";
 const MIX = "vesktop_share_mix";
