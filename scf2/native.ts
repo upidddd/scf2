@@ -291,11 +291,11 @@ async function cleanLeftovers() {
     }
 }
 
-export async function startPulse(_: IpcMainInvokeEvent, newRule: PulseRule, output: string) {
+export async function startPulse(_: IpcMainInvokeEvent, newRule: PulseRule) {
     await stopPulse(_);
     await cleanLeftovers();
     const info = await json(["info"]);
-    target = output || String(info.default_sink_name ?? "");
+    target = String(info.default_sink_name ?? "");
     if (!target) throw new Error("No output device found");
     rule = newRule;
     // every process of this Vesktop: Discord's own sound plays from its audio service

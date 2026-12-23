@@ -185,8 +185,7 @@ async function linkPulse() {
         await VesktopNative.virtmic.stop();
     } catch { }
     await Native.startPulse(
-        { output: s.output as "default" | "all", mode: s.source as "everything" | "apps", exclude: excludedNames(), include: names(s.includeApps), excludeSelf: s.excludeDiscord },
-        ""
+        { output: s.output as "default" | "all", mode: s.source as "everything" | "apps", exclude: excludedNames(), include: names(s.includeApps), excludeSelf: s.excludeDiscord }
     );
 }
 
