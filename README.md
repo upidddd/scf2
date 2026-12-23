@@ -66,6 +66,7 @@ settings
     stream volume          0 - 200 %, only for viewers
     leave out microphones  input devices and apps that record
     sound system           automatic, PipeWire (venmic), PulseAudio
+    message on start       a toast when the stream sound is on
 
 
 how it works
