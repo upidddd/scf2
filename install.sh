@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Installs scf2 into a Vencord build for Vesktop: clones Vencord (once), copies the plugin, builds.
 # VENCORD_DIR=/somewhere ./install.sh to use another folder (default: ~/Vencord).
+[ -n "$BASH_VERSION" ] || exec bash "$0" "$@"   # started as: sh install.sh
 set -euo pipefail
 
 VENCORD_DIR="${VENCORD_DIR:-$HOME/Vencord}"
