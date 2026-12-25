@@ -45,6 +45,9 @@ plugin and builds. Then, once:
 Already building Vencord yourself: copy scf2/ into src/userplugins/ and
 run pnpm build. Coming from ScreenshareAudio: the settings carry over.
 
+To update scf2: git pull in this folder, ./install.sh again, restart
+Vesktop.
+
 
 use
 
